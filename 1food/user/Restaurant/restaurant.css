@@ -1,0 +1,526 @@
+:root {
+  --primary: #86c3ff;
+  --bg: #f5f5f5;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style-type: none;
+  border: none;
+  outline: none;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: black;
+}
+
+/* BAGIAN NAVBAR */
+.navbar {
+  display: flex;
+  padding: 1.4rem 7%;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 9999;
+  background-color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.navbar .logo {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: black;
+}
+
+.navbar .logo span {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.navbar .navbar-nav a {
+  display: inline-block;
+  margin: 0 1rem;
+  font-size: 1.4rem;
+  color: black;
+}
+.navbar .navbar-nav a:hover {
+  color: var(--primary);
+}
+
+.navbar .navbar-nav a:not(.daftar)::after {
+  content: "";
+  display: block;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.1rem solid var(--primary);
+  transform: scaleX(0);
+  transition: 0.3s linear;
+}
+.navbar .navbar-nav a:hover::after {
+  transform: scaleX(0.5);
+}
+
+.navbar .navbar-nav .daftar {
+  background-color: black;
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.navbar .navbar-nav .daftar:hover {
+  background-color: #000;
+  color: var(--primary);
+  transform: translateY(-4px);
+}
+
+.navbar #menu {
+  display: none;
+}
+
+/* BAGIAN HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-image: url("hero-pg2.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  justify-content: center;
+  border: none;
+}
+
+.hero::after {
+  content: "";
+  margin: 0 auto;
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  z-index: 2;
+}
+
+.hero .hero-text {
+  padding: 1.4rem 7%;
+  max-width: 65rem;
+  text-align: center;
+}
+
+.hero .hero-text h1 {
+  font-size: 4.4rem;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(1, 1, 1, 0.5);
+}
+.hero .hero-text span {
+  padding-left: 3rem;
+  color: var(--primary);
+  text-shadow: 1px 1px 3px rgba(1, 1, 1, 0.7);
+}
+
+.hero .hero-text p {
+  color: #fff;
+  margin-top: 1rem;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  text-shadow: 1px 1px 3px rgba(1, 1, 1, 2);
+}
+
+/* BAGIAN RESTAURANT TOP */
+
+.restaurant {
+  min-height: 100vh;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 2.5rem 7%;
+  background-color: #fff;
+}
+
+.restaurant .restaurant1,
+.restaurant .restaurant2 {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  gap: 3rem;
+  min-height: 0;
+
+  margin-bottom: 0;
+  padding-bottom: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.restaurant .restaurant1 {
+  flex-direction: row;
+}
+
+.restaurant .restaurant2 {
+  flex-direction: row-reverse;
+}
+
+.restaurant .restaurant-img1,
+.restaurant .restaurant-img2 {
+  flex: 0 0 40%;
+  max-width: 40%;
+}
+
+.restaurant .restaurant-img1 {
+  margin-right: 15rem;
+}
+
+.restaurant .restaurant-img1 img,
+.restaurant .restaurant-img2 img {
+  width: 100%;
+
+  height: auto;
+  max-height: 25vh;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s;
+}
+
+.restaurant .restaurant-img1 img:hover,
+.restaurant .restaurant-img2 img:hover {
+  transform: scale(1.02);
+}
+
+.restaurant .restauran-text1,
+.restaurant .restauran-text2 {
+  flex: 0 0 50%;
+  text-align: left;
+}
+
+.restaurant .restauran-text1 h3,
+.restaurant .restauran-text2 h3 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.restaurant .restauran-text1 p,
+.restaurant .restauran-text2 p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+  color: #555;
+}
+
+.restaurant .restauran-text1 .rating,
+.restaurant .restauran-text2 .rating {
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 1.3rem;
+  color: gold;
+}
+
+.restaurant .restauran-text1 .map,
+.restaurant .restauran-text2 .map {
+  background-color: black;
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: 0.3s;
+  display: inline-block;
+  font-size: 1.2rem;
+}
+
+.restaurant .restauran-text1 .map:hover,
+.restaurant .restauran-text2 .map:hover {
+  background-color: #333;
+  color: var(--primary);
+  transform: translateY(-4px);
+}
+
+/* --- SECTION TOP RECOMMENDATIONS --- */
+.recommendations {
+  min-height: 100vh;
+  padding: 5rem 7%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--bg);
+}
+
+.recommendations h2 {
+  font-size: 3rem;
+  color: #000;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+  margin-bottom: 2rem;
+}
+
+.recommendations .rec-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  flex-grow: 1;
+  align-items: stretch;
+}
+
+.recommendations .rec-item.large {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.recommendations .rec-item.large img {
+  flex-grow: 1;
+  width: 100%;
+  object-fit: cover;
+}
+
+.recommendations .rec-column-right {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  height: 100%;
+}
+
+.recommendations .rec-item.small {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.recommendations .rec-item img {
+  transition: transform 0.3s ease-in-out;
+}
+
+.recommendations .rec-item.small img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.recommendations .rec-item img:hover {
+  transform: scale(1.02);
+}
+
+.recommendations .rec-text {
+  padding: 1.5rem;
+  background-color: #fff;
+}
+
+.recommendations .rec-text h4 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: black;
+}
+
+.recommendations .rec-address,
+.recommendations .rec-hours {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+  color: #555;
+}
+
+.recommendations .rec-rating {
+  font-size: 1.3rem;
+  color: gold;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  display: block;
+}
+
+.recommendations .rec-text .map {
+  background-color: black;
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: 0.3s;
+  display: inline-block;
+  font-size: 1.2rem;
+}
+
+.recommendations .rec-text .map:hover {
+  background-color: #333;
+  color: var(--primary);
+  transform: translateY(-4px);
+}
+
+/* BAGIAN FOOTER */
+/* ---------------------------------------- */
+.footer {
+  background-color: black;
+  color: var(--bg);
+  padding-top: 4rem;
+  border-top: 5px solid var(--primary);
+}
+
+.footer .footer-content {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 7%;
+  margin-bottom: 3rem;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-section .logo {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--bg);
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.footer-section .logo span {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.footer-section p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #ccc;
+}
+
+.footer-section h4 {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+.footer-section .socials {
+  margin-top: 1.5rem;
+}
+
+.footer-section .socials a {
+  color: var(--bg);
+  font-size: 2rem;
+  margin-right: 1.5rem;
+  transition: color 0.3s;
+}
+
+.footer-section .socials a:hover {
+  color: var(--primary);
+}
+
+.footer-section.links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section.links ul li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-section.links ul li a {
+  color: #ccc;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+.footer-section.links ul li a:hover {
+  color: var(--primary);
+}
+
+.footer-section.contact p {
+  margin-bottom: 1rem;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+}
+
+.footer-section.contact p i {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-right: 10px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 1rem 7%;
+  border-top: 1px solid #333;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* ----------------------------------------------- */
+/*  BAGIAN RESPONSIF */
+@media (max-width: 1366px) {
+  html {
+    font-size: 75%;
+  }
+}
+
+@media (max-width: 1024px) {
+  html {
+    font-size: 58%;
+  }
+
+  .navbar #menu {
+    display: inline-block;
+    font-size: 2rem;
+    border: 2px solid var(--primary);
+    border-radius: 9px;
+    padding: 7px 9px;
+  }
+
+  .navbar .navbar-nav {
+    position: absolute;
+    top: 100%;
+    right: -100%;
+    width: 30rem;
+    height: 100vh;
+    transition: 0.5s;
+    background-color: var(--bg);
+  }
+
+  .navbar .navbar-nav.active {
+    right: 0;
+  }
+  .navbar .navbar-nav a {
+    display: block;
+    padding: 0.5rem;
+    margin: 1.5rem;
+    font-size: 2rem;
+    color: #000;
+  }
+  .navbar .navbar-nav a::after {
+    transform-origin: 0 0;
+  }
+  .navbar .navbar-nav a:hover::after {
+    transform: scaleX(0.2);
+  }
+}
+@media (max-width: 630px) {
+  html {
+    font-size: 40%;
+  }
+
+  .footer .footer-content {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+}
+@media (max-width: 450px) {
+  html {
+    font-size: 32%;
+  }
+}
+
+@media (max-width: 365px) {
+  html {
+    font-size: 26%;
+  }
+}

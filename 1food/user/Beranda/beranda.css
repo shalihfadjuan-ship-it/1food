@@ -1,0 +1,798 @@
+:root {
+  --primary: #86c3ff;
+  --bg: #f5f5f5;
+  --rating-color: gold;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style-type: none;
+  border: none;
+  outline: none;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: black;
+  background-color: var(--bg);
+}
+
+/* BAGIAN NAVBAR */
+.navbar {
+  display: flex;
+  padding: 1.4rem 7%;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 9999;
+  background-color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.navbar .logo {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: black;
+}
+
+.navbar .logo span {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.navbar .navbar-nav a {
+  display: inline-block;
+  margin: 0 1rem;
+  font-size: 1.4rem;
+  color: black;
+}
+.navbar .navbar-nav a:hover {
+  color: var(--primary);
+}
+
+.navbar .navbar-nav a:not(.daftar)::after {
+  content: "";
+  display: block;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.1rem solid var(--primary);
+  transform: scaleX(0);
+  transition: 0.3s linear;
+}
+.navbar .navbar-nav a:hover::after {
+  transform: scaleX(0.5);
+}
+
+.navbar .navbar-nav .daftar {
+  background-color: black;
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.navbar .navbar-nav .daftar:hover {
+  background-color: #000;
+  color: var(--primary);
+  transform: translateY(-4px);
+}
+
+.navbar #menu {
+  display: none;
+}
+
+/* BAGIAN HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  /* PERBAIKAN: Menggunakan file Hero.jpg */
+  background-image: url("Hero.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 1) 3%,
+    rgba(255, 255, 255, 0) 35%
+  );
+  z-index: 2;
+}
+
+.hero .hero-text {
+  padding: 1.4rem 7%;
+  max-width: 65rem;
+}
+
+.hero .hero-text h1 {
+  font-size: 4.4rem;
+  color: #000;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+}
+.hero .hero-text span {
+  padding-left: 3rem;
+  color: var(--primary);
+  text-shadow: 1px 1px 3px rgba(1, 1, 1, 0.7);
+}
+
+.hero .hero-text p {
+  margin-top: 1rem;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+}
+
+.hero .hero-text .login {
+  margin-top: 3rem;
+  margin-right: 1.5rem;
+  font-size: 1.6rem;
+  background-color: black;
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: 0.3s;
+  display: inline-block;
+  position: relative;
+  z-index: 1002;
+}
+.hero .hero-text .login:hover {
+  background-color: #333;
+  color: var(--primary);
+  transform: translateY(-4px);
+}
+.hero .hero-text .sigin {
+  margin-top: 3rem;
+  margin-left: 0.5rem;
+  font-size: 1.6rem;
+  background-color: #fff;
+  color: #000;
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: 0.3s;
+  display: inline-block;
+  position: relative;
+  z-index: 1002;
+}
+.hero .hero-text .sigin:hover {
+  color: var(--primary);
+  transform: translateY(-4px);
+}
+
+/* BAGIAN TRENDING */
+.trend h2 {
+  font-size: 3rem;
+  color: #000;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+  padding: 1.4rem 7%;
+  margin-top: 5rem; /* Tambahkan margin agar tidak terlalu dekat dengan Hero */
+}
+.trend .trend-img .deskripsi {
+  font-size: 1rem;
+  color: #666; /* Warna abu-abu agar tidak menonjol */
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+  height: 4.2rem; /* Batasi tinggi untuk 3 baris teks agar semua kotak sejajar */
+  overflow: hidden; /* Sembunyikan jika teks terlalu panjang */
+}
+
+.trend .trend-img {
+  /* GANTI DARI FLEX KE GRID */
+  display: grid;
+  /* Buat 3 kolom dengan lebar yang sama (1fr) */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; /* Jarak antara kolom dan baris */
+  padding: 0 7%; /* Tambahkan padding horizontal agar sejajar dengan h2 */
+  min-height: auto; /* Ubah dari 100vh agar menyesuaikan konten */
+  margin-bottom: 5rem;
+}
+/* Targetkan semua container gambar trend */
+.trend .trend-img > div {
+  /* Atur tampilan di dalam kotak trend */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Pusatkan konten secara horizontal */
+  text-align: center;
+  border: 1px solid #ccc; /* Berikan batas agar kotak terlihat */
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+/* Tambahkan efek hover */
+.trend .trend-img > div:hover {
+  transform: translateY(-5px);
+}
+
+.trend .trend-img img {
+  width: 100%;
+  height: auto;
+  max-height: 250px; /* Batasi tinggi gambar */
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.trend .trend-img h3 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.trend .trend-img .rating {
+  color: var(--rating-color); /* Warna bintang */
+  margin-bottom: 0.5rem; /* Kurangi margin untuk mendekatkan ke deskripsi */
+  margin-top: 0.5rem;
+}
+
+/* Styling Tombol Go to Recipe */
+.trend .trend-img .resep {
+  background-color: var(--primary);
+  color: black;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  margin-top: auto; /* Penting: Dorong tombol ke bawah */
+  transition: background-color 0.3s;
+}
+
+.trend .trend-img .resep:hover {
+  background-color: #6a9bd6;
+}
+
+/* BAGIAN RESTAURANT TOP */
+.restaurant {
+  display: flex;
+  flex-wrap: wrap; /* Memungkinkan h2 mengambil seluruh lebar dan memaksa div ke baris baru */
+  align-items: center; /* Memusatkan item secara vertikal */
+  min-height: 100vh;
+  width: 100%;
+  padding: 5rem 7%;
+  background-color: #fff;
+  gap: 3rem;
+}
+
+.restaurant h2 {
+  /* Judul dipaksa ke baris penuh di atas */
+  width: 100%;
+  order: -1; /* ⭐️ Selalu posisikan h2 di baris pertama ⭐️ */
+  text-align: left; /* Rata kiri seperti gambar target */
+  font-size: 3rem;
+  color: #000;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+}
+
+.restaurant .restaurant-img {
+  /* Gambar di kanan */
+  flex: 1 1 40%;
+  max-width: 40%;
+  order: 2; /* ⭐️ Pindah ke posisi kedua (kanan) ⭐️ */
+}
+
+.restaurant .restaurant-img img {
+  /* Gambar di dalamnya */
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.restaurant .restauran-text {
+  /* Teks di kiri */
+  flex: 1 1 50%;
+  order: 1; /* ⭐️ Pindah ke posisi pertama (kiri) ⭐️ */
+}
+
+/* ... styling anak-anak lainnya ... */
+.restaurant .restauran-text h3 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.restaurant .restauran-text h4 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.restaurant .restauran-text p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+  color: #555;
+}
+
+/* Styling Rating Bintang di Section Restaurant */
+.restaurant .restauran-text .rating {
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 1.3rem;
+  color: var(--rating-color);
+}
+
+.restaurant .restauran-text .map {
+  background-color: black;
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: 0.3s;
+  display: inline-block;
+  font-size: 1.2rem;
+}
+
+.restaurant .restauran-text .map:hover {
+  background-color: #333;
+  color: var(--primary);
+  transform: translateY(-4px);
+}
+
+/* BAGIAN NEWS */
+/* -------------------------- */
+.news h2 {
+  font-size: 3rem;
+  color: #000;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+  padding: 1.4rem 7%;
+  margin-top: 5rem;
+  margin-bottom: 2rem; /* Tambahkan sedikit jarak di bawah judul */
+}
+
+.news .news-content {
+  display: flex;
+  gap: 3rem; /* Memberi jarak yang jelas antara kedua berita */
+  padding: 0 7%; /* Sesuaikan padding agar sejajar dengan bagian lain */
+  justify-content: space-between;
+  margin-bottom: 5rem; /* Tambahkan jarak di bagian bawah section */
+}
+
+.news .news-item {
+  flex: 1; /* Pastikan setiap item mengambil ruang yang sama */
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden; /* Penting untuk gambar */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.news .news-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.news .news-item img {
+  width: 100%;
+  height: 250px; /* Batasi tinggi gambar untuk konsistensi */
+  object-fit: cover; /* Pastikan gambar mengisi kotak tanpa terdistorsi */
+  display: block;
+}
+
+.news .news-text {
+  padding: 1.5rem;
+}
+
+.news .news-text h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.news .news-text .news-date {
+  font-size: 1rem;
+  color: #777;
+}
+
+/* BAGIAN DISKUSI  */
+/* ---------------------------------------- */
+.forum {
+  padding: 5rem 7%;
+  background-color: var(
+    --bg
+  ); /* Warna latar belakang yang berbeda agar menonjol */
+}
+
+.forum h2 {
+  font-size: 3rem;
+  color: #000;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+  margin-bottom: 3rem;
+}
+
+.forum-container {
+  display: flex;
+  gap: 4rem;
+  align-items: flex-start; /* Sejajarkan konten ke atas */
+}
+
+/* Styling untuk Kotak Membuat Topik Baru */
+.create-topic-box {
+  flex: 1; /* Ambil sebagian ruang */
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.create-topic-box h3 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  resize: vertical; /* Hanya izinkan resize vertikal untuk textarea */
+}
+
+.submit-topic-btn {
+  background-color: black;
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-topic-btn:hover {
+  background-color: #333;
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* Styling untuk Daftar Topik */
+.topic-list {
+  flex: 2; /* Ambil lebih banyak ruang untuk daftar topik */
+}
+
+.topic-list h3 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.topic-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1rem;
+  border-left: 5px solid var(--primary); /* Garis warna di samping */
+}
+
+.topic-item h4 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: #000;
+}
+
+.topic-meta {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.view-topic-btn {
+  background-color: var(--primary);
+  color: black;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+  white-space: nowrap; /* Pastikan tombol tidak terpotong */
+}
+
+.view-topic-btn:hover {
+  background-color: #6a9bd6;
+}
+
+/* BAGIAN FOOTER */
+/* ---------------------------------------- */
+.footer {
+  background-color: black; /* Warna latar belakang gelap */
+  color: var(--bg); /* Teks putih (f5f5f5) */
+  padding-top: 4rem;
+  border-top: 5px solid var(--primary); /* Garis atas dengan warna utama */
+}
+
+.footer .footer-content {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 7%;
+  margin-bottom: 3rem;
+  gap: 3rem;
+  flex-wrap: wrap; /* Pastikan item responsif */
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 250px; /* Batasi lebar minimum untuk responsivitas */
+}
+
+.footer-section .logo {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--bg);
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.footer-section .logo span {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.footer-section p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #ccc;
+}
+
+.footer-section h4 {
+  font-size: 1.6rem;
+  color: var(--primary); /* Judul bagian menggunakan warna utama */
+  margin-bottom: 1.5rem;
+}
+
+/* Styling Social Media Icons */
+.footer-section .socials {
+  margin-top: 1.5rem;
+}
+
+.footer-section .socials a {
+  color: var(--bg);
+  font-size: 2rem;
+  margin-right: 1.5rem;
+  transition: color 0.3s;
+}
+
+.footer-section .socials a:hover {
+  color: var(--primary); /* Efek hover dengan warna utama */
+}
+
+/* Styling Links */
+.footer-section.links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section.links ul li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-section.links ul li a {
+  color: #ccc;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+.footer-section.links ul li a:hover {
+  color: var(--primary);
+}
+
+/* Styling Contact Info */
+.footer-section.contact p {
+  margin-bottom: 1rem;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+}
+
+.footer-section.contact p i {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-right: 10px;
+}
+
+/* Footer Bottom (Hak Cipta) */
+.footer-bottom {
+  text-align: center;
+  padding: 1rem 7%;
+  border-top: 1px solid #333; /* Garis pemisah tipis */
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* STYLING MODAL (POP-UP RECIPE) */
+/* ---------------------------------------- */
+
+.modal {
+  display: none; /* Default: Sembunyikan modal */
+  position: fixed; /* Tetap di posisi meskipun halaman di-scroll */
+  z-index: 10000; /* Pastikan di atas semua elemen lain */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto; /* Memungkinkan scroll jika konten terlalu panjang */
+  background-color: rgba(0, 0, 0, 0.7); /* Latar belakang semi-transparan */
+  padding-top: 50px;
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto; /* Jarak atas dan pemusatan horizontal */
+  padding: 30px;
+  border: 1px solid #888;
+  width: 80%; /* Lebar pop-up */
+  max-width: 700px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.modal-content h3 {
+  font-size: 2.5rem;
+  color: black;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 10px;
+}
+
+.modal-content h4 {
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.modal-content ul,
+.modal-content ol {
+  margin-left: 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Tombol Tutup */
+.close-btn {
+  color: #aaa;
+  float: right;
+  font-size: 3rem;
+  font-weight: bold;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* Message Box Styling */
+#message-box {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  background-color: #4caf50;
+  color: white;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10001; /* Z-index sangat tinggi */
+  display: none;
+  min-width: 250px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+#message-box.error {
+  background-color: #f44336;
+}
+
+/* ----------------------------------------------- */
+/*  BAGIAN RESPONSIF */
+@media (max-width: 1366px) {
+  html {
+    font-size: 75%;
+  }
+}
+
+@media (max-width: 1024px) {
+  html {
+    font-size: 58%;
+  }
+
+  .navbar #menu {
+    display: inline-block;
+    font-size: 2rem;
+    border: 2px solid var(--primary);
+    border-radius: 9px;
+    padding: 7px 9px;
+  }
+
+  .navbar .navbar-nav {
+    position: absolute;
+    top: 100%;
+    right: -100%;
+    width: 30rem;
+    height: 100vh;
+    transition: 0.5s;
+    background-color: var(--bg);
+  }
+
+  .navbar .navbar-nav.active {
+    right: 0;
+  }
+  .navbar .navbar-nav a {
+    display: block;
+    padding: 0.5rem;
+    margin: 1.5rem;
+    font-size: 2rem;
+    color: #000;
+  }
+  .navbar .navbar-nav a::after {
+    transform-origin: 0 0;
+  }
+  .navbar .navbar-nav a:hover::after {
+    transform: scaleX(0.2);
+  }
+  .trend .trend-img {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 630px) {
+  html {
+    font-size: 40%;
+  }
+  .trend .trend-img {
+    grid-template-columns: 1fr;
+  }
+  .footer .footer-content {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  .modal-content {
+    width: 95%;
+    margin: 20% auto;
+    padding: 20px;
+  }
+}
+@media (max-width: 450px) {
+  html {
+    font-size: 32%;
+  }
+  .news .news-content {
+    flex-direction: column; /* Ubah menjadi kolom saat layar kecil */
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 365px) {
+  html {
+    font-size: 26%;
+  }
+}

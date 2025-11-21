@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulasi Postingan Media Sosial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="discuss.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <a href="#" class="logo">1<span>Food</span></a>
+        <a href="#" id="menu"><i class="bi bi-list"></i></a>
+        <div class="navbar-nav">
+          <a href="../Beranda/beranda.html">Beranda</a>
+          <a href="../Restaurant/restaurant.html">Restaurant</a>
+          <a href="../Food/makanan.html">Food</a>
+          <a href="../Berita/berita.html">News</a>
+          <a href="../discuss/discuss.html">Discuss</a>
+          <a href="../../login.html" class="daftar">log Out</a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div class="create-post-container card">
+        <h2>Buat Postingan</h2>
+        <div class="post-input-area">
+          <div class="avatar avatar-sm bg-blue">AS</div>
+          <textarea
+            id="post-input"
+            rows="1"
+            placeholder="Silakan tulis disini..."
+            aria-label="Tulis postingan baru"
+          ></textarea>
+        </div>
+        <button id="submit-post-btn" style="display: none">Posting</button>
+      </div>
+
+      <div id="posts-area">
+        <div class="post-card card" id="default-post">
+          <div class="post-header">
+            <div class="avatar avatar-md bg-green">ZN</div>
+            <div class="user-info">
+              <div class="username">Zanuar Novaliyanto</div>
+              <div class="timestamp">Selasa, 18 November 2025 - 11:31</div>
+            </div>
+          </div>
+          <div class="post-content">
+            <p>Rekomendasi Bumbu Rahasia untuk Soto Lamongan</p>
+          </div>
+
+          <div class="comments-section">
+            <div class="comment-count" id="default-comment-count">
+              Belum ada komentar !
+            </div>
+            <div class="comments-list" id="default-comments-list"></div>
+            <div class="comment-input-area">
+              <div class="avatar avatar-sm bg-blue">AS</div>
+              <textarea
+                class="comment-input"
+                rows="1"
+                placeholder="Tulis komentar anda, (enter) untuk mengirim ..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="posts-area">
+        <div class="post-card card" id="default-post">
+          <div class="post-header">
+            <div class="avatar avatar-md bg-green">AF</div>
+            <div class="user-info">
+              <div class="username">Abdul Fatah</div>
+              <div class="timestamp">Selasa, 18 November 2025 - 11:31</div>
+            </div>
+          </div>
+          <div class="post-content">
+            <p>Mana yang Lebih Enak: Pempek Kapal Selam atau Lenjer?</p>
+          </div>
+
+          <div class="comments-section">
+            <div class="comment-count" id="default-comment-count">
+              Belum ada komentar !
+            </div>
+            <div class="comments-list" id="default-comments-list"></div>
+            <div class="comment-input-area">
+              <div class="avatar avatar-sm bg-blue">AS</div>
+              <textarea
+                class="comment-input"
+                rows="1"
+                placeholder="Tulis komentar anda, (enter) untuk mengirim ..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="posts-area">
+        <div class="post-card card" id="default-post">
+          <div class="post-header">
+            <div class="avatar avatar-md bg-green">NG</div>
+            <div class="user-info">
+              <div class="username">Nevada Gemilang</div>
+              <div class="timestamp">Selasa, 18 November 2025 - 11:31</div>
+            </div>
+          </div>
+          <div class="post-content">
+            <p>Ide Bisnis Makanan Rumahan yang Paling Menguntungkan di 2025</p>
+          </div>
+
+          <div class="comments-section">
+            <div class="comment-count" id="default-comment-count">
+              Belum ada komentar !
+            </div>
+            <div class="comments-list" id="default-comments-list"></div>
+            <div class="comment-input-area">
+              <div class="avatar avatar-sm bg-blue">AS</div>
+              <textarea
+                class="comment-input"
+                rows="1"
+                placeholder="Tulis komentar anda, (enter) untuk mengirim ..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Bagian FOOTER  -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section about">
+          <a href="#" class="logo">1<span>Food</span></a>
+          <p>
+            Platform eksplorasi kuliner Indonesia. Temukan resep, ulasan
+            restoran, dan komunitas pecinta makanan terbaik.
+          </p>
+          <div class="socials">
+            <a href="https://www.instagram.com/shalihfadjuan_/"
+              ><i class="bi bi-instagram"></i
+            ></a>
+            <a href="https://www.facebook.com/?locale=id_ID"
+              ><i class="bi bi-facebook"></i
+            ></a>
+            <a href="https://x.com/"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.youtube.com/"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section links">
+          <h4>Navigasi Cepat</h4>
+          <ul>
+            <li><a href="beranda.html">Beranda</a></li>
+            <li><a href="../Restaurant/restaurant.html">Restaurant</a></li>
+            <li><a href="../Food/makanan.html">Makanan</a></li>
+            <li><a href="../Berita/berita.html">Berita & Acara</a></li>
+            <li><a href="../discuss/discuss.html">Forum Diskusi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section contact">
+          <h4>Hubungi Kami</h4>
+          <p><i class="bi bi-envelope-fill"></i> shalihfadjuan@gmail.com</p>
+          <p><i class="bi bi-phone-fill"></i> 081234567890</p>
+          <p><i class="bi bi-geo-alt-fill"></i> Surabaya, Indonesia</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 1Food | Semua Hak Cipta Dilindungi.</p>
+      </div>
+    </footer>
+
+    <script src="discuss.js"></script>
+  </body>
+</html>
